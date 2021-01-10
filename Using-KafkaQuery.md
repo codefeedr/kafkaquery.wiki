@@ -12,12 +12,10 @@ The following example will go through setting up and using KafkaQuery. We will c
 
 Download the latest KafkaQuery release [here](SOMELINKHERE) and extract its content. 
 
-```
 <details>
 	<summary>Optional: Set environment variables for your ZooKeeper and Kafka addresses</summary>
 	//TBD
 </details>
-```
 
 
 
