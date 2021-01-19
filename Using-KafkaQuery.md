@@ -43,7 +43,7 @@ Usage: codefeedr [options]
 
   -q, --query <query>      Allows querying available data sources through Flink SQL. query - valid Flink SQL query. More information about Flink SQL can be found at: https://ci.apache.org/projects/flink/flink-docs-release-1.9/dev/table/sql.html.
   -p, --port <port>        Writes the output data of the given query to a socket which gets created with the specified port. Local connection with the host can be done by e.g. netcat.
-  -k, --kafka-topic <kafka-topic>
+  -k, --kafka_topic <kafka-topic>
                            Writes the output data of the given query to the specified Kafka topic. If the Kafka topic does not exist, it will be created.
   -t, --timeout <seconds>  Specifies a timeout in seconds. If no message is received for the duration of the timeout the program terminates.
   --from-earliest          Specifies that the data is consumed from the earliest offset.If no state is specified the query results will be printed from EARLIEST.
@@ -52,12 +52,12 @@ Usage: codefeedr [options]
   --topics                 List all topic names for which a schema is available.
   --schema:<topic_name>=<avro_Schema_file>
                            Updates the schema for the specified topic with the given Avro schema (as a file).
-  --infer-schema <topic-name>
+  --infer-schema <topic_name>
                            Infers and registers an Avro schema for the specified topic.
-  --kafka <kafka-address>  Sets the Kafka address for the execution.
-  --zookeeper <ZK-address>
+  --kafka <Kafka_address>  Sets the Kafka address for the execution.
+  --zookeeper <ZK_address>
                            Sets the ZooKeeper address for the execution.
-  --udf function_file1,function_file2...
+  --udf <function_file1,function_file2...>
                            Registers the specified User defined functions for usage in queries.
   -h, --help
 ```
@@ -127,10 +127,9 @@ Congratulations on your first output! The program is still running and trying to
 
 
 
-### The next steps <!--possibly advanced features-->
+### Next steps 
+[Create a schema for your topic](https://github.com/codefeedr/kafkaquery/wiki/create-schema)
 
-//TBD
+[Check out the Flink SQL documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/sql/queries.html#operations)
 
-### Using a User-defined function
-
-//TBD <!-- UDF example where we convert the height String to a number depending on the unit it is given in -->
+[Using User-defined functions](https://github.com/codefeedr/kafkaquery/wiki/udf) <!-- UDF example where we convert the height String to a number depending on the unit it is given in -->
