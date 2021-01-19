@@ -1,4 +1,4 @@
-The following example will go through setting up and using KafkaQuery. We will consume data from an example topic called `Person` which contains messages of the following format  
+The following example will go through setting up and using KafkaQuery. We will consume data from an example topic called `person` which contains messages of the following format  
 
 ```json
 {	
@@ -10,11 +10,20 @@ The following example will go through setting up and using KafkaQuery. We will c
 
 ### Set up your environment
 
-Download the latest KafkaQuery release [here](SOMELINKHERE) and extract its content. 
+Download the latest KafkaQuery release [here](https://github.com/codefeedr/kafkaquery/releases) and extract its content. 
 
 <details>
 	<summary>Optional: Set environment variables for your ZooKeeper and Kafka addresses</summary>
-	//TBD
+
+<br>
+Specify Kafka and Zookeeper addresses either in your environment variables or as arguments when executing the launch script.<br><br>
+
+
+| Property          | Default value  |Environment variable name (optional) |
+|-------------------|----------------|-------------------------------------|
+| Kafka Address     | localhost:9092 |KAFKA_ADDR                           |
+| ZooKeeper Address | localhost:2181 |ZK_ADDR                              |
+<br>
 </details>
 
 
@@ -25,17 +34,39 @@ For information on how to use the commands use the `help` command:
 
 `./codefeedr --help`
 
-//TBD Insert Help output here
+```
+Codefeedr CLI 1.0.0
+Usage: codefeedr [options]
 
+  -q, --query <query>      Allows querying available data sources through Flink SQL. query - valid Flink SQL query. More information about Flink SQL can be found at: https://ci.apache.org/projects/flink/flink-docs-release-1.9/dev/table/sql.html.
+  -p, --port <port>        Writes the output data of the given query to a socket which gets created with the specified port. Local connection with the host can be done by e.g. netcat.
+  -k, --kafka-topic <kafka-topic>
+                           Writes the output data of the given query to the specified Kafka topic. If the Kafka topic does not exist, it will be created.
+  -t, --timeout <seconds>  Specifies a timeout in seconds. If no message is received for the duration of the timeout the program terminates.
+  --from-earliest          Specifies that the data is consumed from the earliest offset.If no state is specified the query results will be printed from EARLIEST.
+  --from-latest            Specifies that the data is consumed from the latest offset.
+  --topic <topic_name>     Output the specified topic's schema which entails the field names and types.
+  --topics                 List all topic names for which a schema is available.
+  --schema:<topic_name>=<avro_Schema_file>
+                           Updates the schema for the specified topic with the given Avro schema (as a file).
+  --infer-schema <topic-name>
+                           Infers and registers an Avro schema for the specified topic.
+  --kafka <kafka-address>  Sets the Kafka address for the execution.
+  --zookeeper <ZK-address>
+                           Sets the ZooKeeper address for the execution.
+  --udf function_file1,function_file2...
+                           Registers the specified User defined functions for usage in queries.
+  -h, --help
+```
 
 
 ### Your first query
 
 To perform queries on a topic the corresponding schema is needed!
 
-Infer the schema of the `Person` topic <!--Alternatively, if inferrer fails, refer to avro schemas and the manual way of adding the schema (collapse stuff I assume)-->
+Infer the schema of the `person` topic <!--Alternatively, if inferrer fails, refer to avro schemas and the manual way of adding the schema (collapse stuff I assume)-->
 
-`./codefeedr --infer-schema Person`
+`./codefeedr --infer-schema person`
 
 We decide for an object schema here. <!--Maybe make a collapse box with a small example on how when to decide for map-->
 
@@ -43,15 +74,15 @@ We decide for an object schema here. <!--Maybe make a collapse box with a small 
 
 Examine the generated schema
 
-`./codefeedr --topic Person`
+`./codefeedr --topic person`
 
-//TBD Insert Person schema here
+//TBD Insert person schema here
 
 
 
 Perform your first query
 
-`./codefeedr --query "SELECT name, age FROM Person"`
+`./codefeedr --query "SELECT name, age FROM person"`
 
 //TBD Insert query output here
 
