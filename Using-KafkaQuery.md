@@ -32,7 +32,7 @@ Download the latest KafkaQuery release [here](https://github.com/codefeedr/kafka
 
 For any usage of KafkaQuery you need to execute the `codefeedr` script that can be found in the `bin` folder. <!--Maybe more details on how to execute the script? Maybe add a nice link on how to execute scripts-->
 
-For information on how to use the commands use the `help` command:
+For information on how to use the commands check out the `help` command:
 
 <details>
 	<summary><code>./codefeedr --help</code></summary>
@@ -68,7 +68,7 @@ Usage: codefeedr [options]
 
 To perform queries on a topic a corresponding schema is needed!
 
-Infer the schema of the `person` topic
+Infer the schema of the `person` topic (at least one message is necessary)
 
 <details>
 	<summary><code>./codefeedr --infer-schema person</code></summary>
@@ -131,5 +131,7 @@ Congratulations on your first output! The program is still running and trying to
 [Create a schema for your topic](https://github.com/codefeedr/kafkaquery/wiki/create-schema)
 
 [Check out the Flink SQL documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/sql/queries.html#operations)
+
+[KafkaQuery commands](https://github.com/codefeedr/kafkaquery/wiki/commands)
 
 [Using User-defined functions](https://github.com/codefeedr/kafkaquery/wiki/udf) <!-- UDF example where we convert the height String to a number depending on the unit it is given in -->
