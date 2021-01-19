@@ -16,14 +16,16 @@ Download the latest KafkaQuery release [here](https://github.com/codefeedr/kafka
 	<summary>Optional: Set environment variables for your ZooKeeper and Kafka addresses</summary>
 
 <br>
-Specify Kafka and Zookeeper addresses either in your environment variables or as arguments when executing the launch script.<br><br>
 
+
+`Specify Kafka and Zookeeper addresses either in your environment variables or as arguments when executing the launch script.`
 
 | Property          | Default value  |Environment variable name (optional) |
 |-------------------|----------------|-------------------------------------|
 | Kafka Address     | localhost:9092 |KAFKA_ADDR                           |
 | ZooKeeper Address | localhost:2181 |ZK_ADDR                              |
 <br>
+
 </details>
 
 
@@ -32,7 +34,8 @@ For any usage of KafkaQuery you need to execute the `codefeedr` script that can 
 
 For information on how to use the commands use the `help` command:
 
-`./codefeedr --help`
+<details>
+	<summary><code>./codefeedr --help</code></summary>
 
 ```
 Codefeedr CLI 1.0.0
@@ -58,35 +61,69 @@ Usage: codefeedr [options]
                            Registers the specified User defined functions for usage in queries.
   -h, --help
 ```
+</details>
 
 
 ### Your first query
 
-To perform queries on a topic the corresponding schema is needed!
+To perform queries on a topic a corresponding schema is needed!
 
-Infer the schema of the `person` topic <!--Alternatively, if inferrer fails, refer to avro schemas and the manual way of adding the schema (collapse stuff I assume)-->
+Infer the schema of the `person` topic
 
-`./codefeedr --infer-schema person`
+<details>
+	<summary><code>./codefeedr --infer-schema person</code></summary>
 
-We decide for an object schema here. <!--Maybe make a collapse box with a small example on how when to decide for map-->
+`Successfully generated schema for topic person`
+</details>
 
+<!-- INFERENCE FAILS CASE EXPLANATION? Maybe make a collapse box with a small example on how when to decide for map-->
 
 
 Examine the generated schema
 
-`./codefeedr --topic person`
+<details>
+	<summary><code>./codefeedr --topic person</code></summary>
 
-//TBD Insert person schema here
-
-
+```
+{
+  "type" : "record",
+  "name" : "person",
+  "namespace" : "infer",
+  "fields" : [ {
+    "name" : "name",
+    "type" : "string"
+  }, {
+    "name" : "age",
+    "type" : "long"
+  }, {
+    "name" : "height",
+    "type" : "string"
+  } ]
+}
+```
+</details>
 
 Perform your first query
 
-`./codefeedr --query "SELECT name, age FROM person"`
+<details>
+	<summary><code>./codefeedr --query "SELECT name, age FROM person"</code></summary>
 
-//TBD Insert query output here
+```
+John Smith,32
+Galen Evan,24
+Rowen Alexa,16
+Celine Lita,26
+Paula Bess,15
+Noble Leanna,52
+Tami Bethany,39
+Jessye Joby,41
+Ike Marlowe,12
+Emmeline Vale,23
+```
 
-<!--Congratulations on your first output.-->
+</details>
+
+Congratulations on your first output! The program is still running and trying to fetch data from the topic. Make sure to stop it (Ctrl+c).
 
 
 
