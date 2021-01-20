@@ -153,3 +153,11 @@ Run the program with the following option:
 The schema for topic `person` is updated now.
 
 </details>
+
+### Next steps 
+
+[Check out the Flink SQL documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/sql/queries.html#operations)
+
+[KafkaQuery commands](https://github.com/codefeedr/kafkaquery/wiki/commands)
+
+[Using User-defined functions](https://github.com/codefeedr/kafkaquery/wiki/udf) 
