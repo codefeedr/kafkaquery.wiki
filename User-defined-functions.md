@@ -14,6 +14,12 @@ Create your function according to [the documentation](https://ci.apache.org/proj
 import org.apache.flink.table.functions.ScalarFunction;
 
 public class FeetToCm extends ScalarFunction {
+
+    /**
+     * Evaluates the argument height. Converts heights ending with 'ft' to centimeters.
+     * @param height
+     * @return height in centimeters
+     */
     public String eval(String height) {
         if(height.endsWith("ft")) {
             return (Double.parseDouble(height.substring(0, height.length()-2)) * 30.48) + "cm";
