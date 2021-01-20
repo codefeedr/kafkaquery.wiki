@@ -95,3 +95,61 @@ Sometimes inferring a schema does not yield the expected result.
 For that case, it is possible to manually insert a schema: 
 
 `--schema:<topic_name>=<avro_Schema_file>`
+
+[Flink's data type mapping](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/connectors/formats/avro.html#data-type-mapping) is quite helpful when deciding for data types for your own schema.
+
+<details><summary>An example:</summary><br>
+
+Renaming a field of topic `person`.
+
+<details><summary>Current schema</summary>
+
+```
+{
+  "type" : "record",
+  "name" : "person",
+  "namespace" : "infer",
+  "fields" : [ {
+    "name" : "name",
+    "type" : "string"
+  }, {
+    "name" : "age",
+    "type" : "long"
+  }, {
+    "name" : "height",
+    "type" : "string"
+  } ]
+}
+```
+</details>
+
+Create a file containing the updated schema:
+
+<details><summary>schema.txt</summary>
+
+```diff
+{
+  "type" : "record",
+  "name" : "person",
+  "namespace" : "infer",
+  "fields" : [ {
++   "name" : "surname",
+    "type" : "string"
+  }, {
+    "name" : "age",
+    "type" : "long"
+  }, {
+    "name" : "height",
+    "type" : "string"
+  } ]
+}
+```
+</details>
+
+Run the program with the following option:
+
+`--schema:person=path/to/schema.txt`
+
+The schema for topic `person` is updated now.
+
+</details>
