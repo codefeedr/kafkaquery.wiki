@@ -128,10 +128,10 @@ Congratulations on your first output! The program is still running and trying to
 
 
 ### Next steps 
-[Create a schema for your topic](https://github.com/codefeedr/kafkaquery/wiki/Creating-a-schema-for-your-topic)
+[Creating a schema for your topic](https://github.com/codefeedr/kafkaquery/wiki/Creating-a-schema-for-your-topic)
 
 [Check out the Flink SQL documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/sql/queries.html#operations)
 
 [KafkaQuery commands](https://github.com/codefeedr/kafkaquery/wiki/commands)
 
-[Using User-defined functions](https://github.com/codefeedr/kafkaquery/wiki/udf) <!-- UDF example where we convert the height String to a number depending on the unit it is given in -->
+[User-defined functions](https://github.com/codefeedr/kafkaquery/wiki/User-defined-functions) <!-- UDF example where we convert the height String to a number depending on the unit it is given in -->
