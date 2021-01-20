@@ -160,4 +160,4 @@ The schema for topic `person` is updated now.
 
 [KafkaQuery commands](https://github.com/codefeedr/kafkaquery/wiki/commands)
 
-[Using User-defined functions](https://github.com/codefeedr/kafkaquery/wiki/User-defined-functions) 
+[User-defined functions](https://github.com/codefeedr/kafkaquery/wiki/User-defined-functions) 
