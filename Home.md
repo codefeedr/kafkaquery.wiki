@@ -1,3 +1,5 @@
+### Getting started
+
 The following example will go through setting up and using KafkaQuery. We will consume data from an example topic called `person` which contains messages of the following format  
 
 ```json
