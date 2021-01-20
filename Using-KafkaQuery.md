@@ -128,7 +128,7 @@ Congratulations on your first output! The program is still running and trying to
 
 
 ### Next steps 
-[Create a schema for your topic](https://github.com/codefeedr/kafkaquery/wiki/create-schema)
+[Create a schema for your topic](https://github.com/codefeedr/kafkaquery/wiki/Creating-a-schema-for-your-topic)
 
 [Check out the Flink SQL documentation](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/sql/queries.html#operations)
 
