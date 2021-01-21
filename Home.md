@@ -14,13 +14,20 @@ The following example will go through setting up and using KafkaQuery. We will c
 
 Download the latest KafkaQuery release [here](https://github.com/codefeedr/kafkaquery/releases) and extract its content. 
 
+
+For any usage of KafkaQuery you need to execute the `codefeedr` script that can be found in the `bin` folder.
+
 <details>
-	<summary>Optional: Set environment variables for your ZooKeeper and Kafka addresses</summary>
+	<summary>Specify your ZooKeeper and Kafka addresses:</summary>
+
+***
+
+**By either**
+
+<details>
+	<summary>Setting environment variables for your ZooKeeper and Kafka addresses:</summary>
 
 <br>
-
-
-`Specify Kafka and Zookeeper addresses either in your environment variables or as arguments when executing the launch script.`
 
 | Property          | Default value  |Environment variable name (optional) |
 |-------------------|----------------|-------------------------------------|
@@ -30,9 +37,25 @@ Download the latest KafkaQuery release [here](https://github.com/codefeedr/kafka
 
 </details>
 
+**Or**
+
+<details>
+	<summary>Specifying your ZooKeeper and Kafka addresses for every execution:</summary>
+<br>
+
+Always append the following options to your command when running the program
 
 
-For any usage of KafkaQuery you need to execute the `codefeedr` script that can be found in the `bin` folder. <!--Maybe more details on how to execute the script? Maybe add a nice link on how to execute scripts-->
+`--zookeeper <address> --kafka <address>`
+
+</details>
+
+***
+
+</details>
+
+
+ <!--Maybe more details on how to execute the script? Maybe add a nice link on how to execute scripts-->
 
 For information on how to use the commands check out the `help` command:
 
