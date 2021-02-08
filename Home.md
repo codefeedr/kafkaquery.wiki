@@ -15,7 +15,7 @@ The following example will go through setting up and using KafkaQuery. We will c
 Download the latest KafkaQuery release [here](https://github.com/codefeedr/kafkaquery/releases) and extract its content. 
 
 
-For any usage of KafkaQuery you need to execute the `codefeedr` script that can be found in the `bin` folder.
+For any usage of KafkaQuery you need to execute the `kafkaquery` script that can be found in the `bin` folder.
 
 <details>
 	<summary>Specify your ZooKeeper and Kafka addresses:</summary>
@@ -60,22 +60,20 @@ Always append the following options to your command when running the program
 For information on how to use the commands check out the `help` command:
 
 <details>
-	<summary><code>./codefeedr --help</code></summary>
+	<summary><code>./kafkaquery --help</code></summary>
 
 ```
-Codefeedr CLI 1.0.0
-Usage: codefeedr [options]
+KafkaQuery CLI
+Usage: kafkaquery [options]
 
-  -q, --query <query>      Allows querying available data sources through Flink SQL. query - valid Flink SQL query. More information about Flink SQL can be found at: https://ci.apache.org/projects/flink/flink-docs-release-1.9/dev/table/sql.html.
-  -p, --port <port>        Writes the output data of the given query to a socket which gets created with the specified port. Local connection with the host can be done by e.g. netcat.
-  -k, --kafka_topic <kafka-topic>
-                           Writes the output data of the given query to the specified Kafka topic. If the Kafka topic does not exist, it will be created.
+  -q, --query <query>      Allows querying available data sources through Flink SQL. query - valid Flink SQL query. More information about Flink SQL can be found at: https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/sql/queries.html#operations. 
+  -o, --output:<sink>=<param>
+                           Writes the output data of the query to the given sink.
   -t, --timeout <seconds>  Specifies a timeout in seconds. If no message is received for the duration of the timeout the program terminates.
-  --from-earliest          Specifies that the data is consumed from the earliest offset.If no state is specified the query results will be printed from EARLIEST.
-  --from-latest            Specifies that the data is consumed from the latest offset.
-  --topic <topic_name>     Output the specified topic's schema which entails the field names and types.
+  -s, --start <value>      Specifies the start strategy for retrieving records from Kafka.p
+  --schema <topic_name>    Output the specified topic's schema which entails the field names and types.
   --topics                 List all topic names for which a schema is available.
-  --schema:<topic_name>=<avro_Schema_file>
+  --update-schema:<topic_name>=<avro_Schema_file>
                            Updates the schema for the specified topic with the given Avro schema (as a file).
   --infer-schema <topic_name>
                            Infers and registers an Avro schema for the specified topic.
@@ -96,7 +94,7 @@ To perform queries on a topic a corresponding schema is needed!
 Infer the schema of the `person` topic (at least one message is necessary)
 
 <details>
-	<summary><code>./codefeedr --infer-schema person</code></summary>
+	<summary><code>./kafkaquery --infer-schema person</code></summary>
 
 `Successfully generated schema for topic person`
 </details>
@@ -107,7 +105,7 @@ Infer the schema of the `person` topic (at least one message is necessary)
 Examine the generated schema
 
 <details>
-	<summary><code>./codefeedr --topic person</code></summary>
+	<summary><code>./kafkaquery --schema person</code></summary>
 
 ```
 {
@@ -131,7 +129,7 @@ Examine the generated schema
 Perform your first query
 
 <details>
-	<summary><code>./codefeedr --query "SELECT name, age FROM person"</code></summary>
+	<summary><code>./kafkaquery --query "SELECT name, age FROM person"</code></summary>
 
 ```
 John Smith,32
